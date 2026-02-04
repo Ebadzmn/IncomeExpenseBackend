@@ -10,23 +10,23 @@ async function createTransactionHandler(req, res, next) {
     try {
         const { name, categoryId, type, price } = req.body;
         if (!name || !categoryId || !type || price === undefined) {
-            throw new AppError_1.AppError(400, "name, categoryId, type, price sob body te dorkar");
+            throw new AppError_1.AppError(400, "name, categoryId, type, price are required");
         }
         const normalizedType = type.toLowerCase();
         if (normalizedType !== "income" && normalizedType !== "expense") {
-            throw new AppError_1.AppError(400, "type sudhu 'income' ba 'expense' hote parbe");
+            throw new AppError_1.AppError(400, "type must be 'income' or 'expense'");
         }
         if (!mongoose_1.Types.ObjectId.isValid(categoryId)) {
-            throw new AppError_1.AppError(400, "categoryId valid ObjectId na");
+            throw new AppError_1.AppError(400, "categoryId must be a valid ObjectId");
         }
         const categoryExists = await category_model_1.CategoryModel.exists({
             _id: new mongoose_1.Types.ObjectId(categoryId),
         });
         if (!categoryExists) {
-            throw new AppError_1.AppError(400, "categoryId diye kono category paoa jai nai");
+            throw new AppError_1.AppError(400, "categoryId does not exist");
         }
         if (typeof price !== "number" || Number.isNaN(price)) {
-            throw new AppError_1.AppError(400, "price number hote hobe");
+            throw new AppError_1.AppError(400, "price must be a number");
         }
         if (!req.user) {
             throw new AppError_1.AppError(401, "Unauthorized");

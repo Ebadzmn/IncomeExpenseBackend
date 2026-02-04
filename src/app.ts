@@ -7,6 +7,7 @@ import postRoutes from "./routes/post.routes";
 import categoryRoutes from "./routes/category.routes";
 import transactionRoutes from "./routes/transaction.routes";
 import budgetRoutes from "./routes/budget.routes";
+import chartRoutes from "./routes/chart.routes";
 import authRoutes from "./routes/auth.routes";
 import { AppError } from "./errors/AppError";
 
@@ -21,6 +22,7 @@ app.use("/api/v1", postRoutes);
 app.use("/api/v1", categoryRoutes);
 app.use("/api/v1", transactionRoutes);
 app.use("/api/v1", budgetRoutes);
+app.use("/api/v1", chartRoutes);
 app.use("/api/v1", authRoutes);
 
 app.get("/health", (_req: Request, res: Response) => {

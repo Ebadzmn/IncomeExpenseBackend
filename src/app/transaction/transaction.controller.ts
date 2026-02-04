@@ -22,18 +22,18 @@ export async function createTransactionHandler(
     if (!name || !categoryId || !type || price === undefined) {
       throw new AppError(
         400,
-        "name, categoryId, type, price sob body te dorkar"
+        "name, categoryId, type, price are required"
       );
     }
 
     const normalizedType = type.toLowerCase() as TransactionType;
 
     if (normalizedType !== "income" && normalizedType !== "expense") {
-      throw new AppError(400, "type sudhu 'income' ba 'expense' hote parbe");
+      throw new AppError(400, "type must be 'income' or 'expense'");
     }
 
     if (!Types.ObjectId.isValid(categoryId)) {
-      throw new AppError(400, "categoryId valid ObjectId na");
+      throw new AppError(400, "categoryId must be a valid ObjectId");
     }
 
     const categoryExists = await CategoryModel.exists({
@@ -41,11 +41,11 @@ export async function createTransactionHandler(
     });
 
     if (!categoryExists) {
-      throw new AppError(400, "categoryId diye kono category paoa jai nai");
+      throw new AppError(400, "categoryId does not exist");
     }
 
     if (typeof price !== "number" || Number.isNaN(price)) {
-      throw new AppError(400, "price number hote hobe");
+      throw new AppError(400, "price must be a number");
     }
 
     if (!req.user) {
